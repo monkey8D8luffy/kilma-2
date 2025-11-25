@@ -6,6 +6,11 @@ export interface DailyForecast {
   condition: string;
 }
 
+export interface GroundingSource {
+  title: string;
+  uri: string;
+}
+
 export interface WeatherData {
   temp: number;
   condition: string;
@@ -14,7 +19,7 @@ export interface WeatherData {
   location: string;
   summary: string;
   feelsLike: number;
-  sources?: string[];
+  sources?: GroundingSource[];
   aqi: number;
   warning: string;
   tips: string[];
@@ -23,11 +28,6 @@ export interface WeatherData {
   localTime: string;
   localDate: string;
   timeZone: string;
-}
-
-export interface GroundingSource {
-  title: string;
-  uri: string;
 }
 
 export interface NewsItem {

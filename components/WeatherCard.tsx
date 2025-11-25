@@ -13,7 +13,8 @@ import {
   MapPin,
   ShieldAlert,
   CalendarDays,
-  Lightbulb
+  Lightbulb,
+  ExternalLink
 } from 'lucide-react';
 import { WeatherData, Unit, Language } from '../types';
 
@@ -464,6 +465,27 @@ export const WeatherCard: React.FC<WeatherCardProps> = ({ data, unit, language }
               </div>
           </div>
           
+          {/* Sources / Grounding */}
+          {data.sources && data.sources.length > 0 && (
+            <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap gap-3 justify-center md:justify-start">
+               <span className={`text-xs font-bold uppercase tracking-widest ${theme.label} flex items-center`}>
+                 Sources:
+               </span>
+               {data.sources.map((source, idx) => (
+                 <a 
+                   key={idx} 
+                   href={source.uri} 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   className={`text-xs ${theme.subText} hover:${theme.text} transition-colors flex items-center bg-white/5 px-2 py-1 rounded-md`}
+                 >
+                   {source.title}
+                   <ExternalLink className="w-3 h-3 ml-1 opacity-50" />
+                 </a>
+               ))}
+            </div>
+          )}
+
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 
 import { GoogleGenAI } from "@google/genai";
-import { WeatherData, NewsItem, Language } from "../types";
+import { WeatherData, NewsItem, Language, GroundingSource } from "../types";
 
 const apiKey = process.env.API_KEY || '';
 
@@ -26,6 +26,9 @@ export const fetchWeatherData = async (city: string, lang: Language = 'en'): Pro
 
   const modelId = "gemini-2.5-flash";
   const languageName = getLanguageName(lang);
+
+  const systemInstruction = `You are an expert meteorological AI assistant. Your goal is to provide accurate, real-time weather data and practical safety advice.
+  Always return valid JSON. Do not include markdown formatting or conversational text outside the JSON block.`;
 
   const prompt = `
     Find the current real-time weather for ${city}.
@@ -75,6 +78,7 @@ export const fetchWeatherData = async (city: string, lang: Language = 'en'): Pro
       model: modelId,
       contents: prompt,
       config: {
+        systemInstruction: systemInstruction,
         tools: [{ googleSearch: {} }],
       },
     });
@@ -82,14 +86,20 @@ export const fetchWeatherData = async (city: string, lang: Language = 'en'): Pro
     const text = response.text || "";
     
     // Extract sources if available
-    const sources: string[] = [];
+    const sources: GroundingSource[] = [];
     if (response.candidates?.[0]?.groundingMetadata?.groundingChunks) {
       response.candidates[0].groundingMetadata.groundingChunks.forEach((chunk) => {
         if (chunk.web?.uri) {
-          sources.push(chunk.web.uri);
+          sources.push({
+            uri: chunk.web.uri,
+            title: chunk.web.title || new URL(chunk.web.uri).hostname
+          });
         }
       });
     }
+
+    // Deduplicate sources based on URI
+    const uniqueSources = Array.from(new Map(sources.map(s => [s.uri, s])).values());
 
     // Extract JSON from markdown code block
     const jsonMatch = text.match(/```json\n([\s\S]*?)\n```/) || text.match(/```\n([\s\S]*?)\n```/) || text.match(/{[\s\S]*}/);
@@ -107,7 +117,7 @@ export const fetchWeatherData = async (city: string, lang: Language = 'en'): Pro
           forecast: parsedData.forecast || [],
           humidity: parsedData.humidity || "50%",
           wind: parsedData.wind || "10 km/h", 
-          sources: [...new Set(sources)], 
+          sources: uniqueSources, 
           isDay: parsedData.isDay !== undefined ? parsedData.isDay : true,
           timeZone: parsedData.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone,
           localTime: parsedData.localTime || new Date().toLocaleTimeString(),
@@ -148,6 +158,8 @@ export const fetchWeatherNews = async (lang: Language = 'en'): Promise<NewsItem[
   const modelId = "gemini-2.5-flash";
   const languageName = getLanguageName(lang);
   
+  const systemInstruction = "You are a news curator. Provide output in JSON format only.";
+
   const prompt = `
     Find 3 major international weather news stories happening right now or today.
     Focus on significant events like storms, heatwaves, heavy rain, or unusual weather patterns globally.
@@ -172,6 +184,7 @@ export const fetchWeatherNews = async (lang: Language = 'en'): Promise<NewsItem[
       model: modelId,
       contents: prompt,
       config: {
+        systemInstruction: systemInstruction,
         tools: [{ googleSearch: {} }],
       },
     });

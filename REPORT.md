@@ -1,6 +1,6 @@
-# Project Report: Kilma Weather AI
+# Project Report: Klima Weather AI
 
-**Project Name:** Kilma  
+**Project Name:** Klima  
 **Tagline:** Predict the Unpredictable  
 **Version:** 2.1  
 **Technology Stack:** React (TypeScript), Tailwind CSS, Google Gemini API
@@ -9,7 +9,7 @@
 
 ## 1. Abstract
 
-Kilma is a next-generation weather forecasting application that creates a paradigm shift from traditional static data displays to an AI-native experience. Unlike conventional weather apps that rely on rigid API endpoints, Kilma utilizes the **Google Gemini 2.5 Flash model** combined with **Google Search Grounding** to interpret real-time meteorological data, generate context-aware safety advice, and curate global weather news. The application features a highly immersive, glassmorphism-based UI with dynamic parallax backgrounds that visually simulate current weather conditions.
+Klima is a next-generation weather forecasting application that creates a paradigm shift from traditional static data displays to an AI-native experience. Unlike conventional weather apps that rely on rigid API endpoints, Klima utilizes the **Google Gemini 2.5 Flash model** combined with **Google Search Grounding** to interpret real-time meteorological data, generate context-aware safety advice, and curate global weather news. The application features a highly immersive, glassmorphism-based UI with dynamic parallax backgrounds that visually simulate current weather conditions.
 
 ---
 
@@ -26,7 +26,7 @@ Most weather applications suffer from two main issues:
 *   To create a visually immersive experience using dynamic animations, parallax effects, and adaptive theming.
 
 > **[INSERT SCREENSHOT HERE: Home Screen / Main Dashboard]**  
-> *Figure 1: Kilma Home Screen showing the main search interface and immersive background.*
+> *Figure 1: Klima Home Screen showing the main search interface and immersive background.*
 
 ---
 
@@ -50,7 +50,7 @@ Most weather applications suffer from two main issues:
 ## 4. Key Features
 
 ### 4.1 AI-Powered Weather Data
-Instead of querying specific weather endpoints, Kilma sends a natural language prompt to Gemini: *"Find the current real-time weather for [City]"*. The AI retrieves data via Google Search and formats it into a JSON object containing temperature, condition, humidity, wind speed, AQI, and a 7-day forecast.
+Instead of querying specific weather endpoints, Klima sends a natural language prompt to Gemini: *"Find the current real-time weather for [City]"*. The AI retrieves data via Google Search and formats it into a JSON object containing temperature, condition, humidity, wind speed, AQI, and a 7-day forecast.
 
 > **[INSERT SCREENSHOT HERE: Weather Card Detail View]**  
 > *Figure 2: Detailed Weather Card showing temperature, stats, and the AI-generated daily tips.*
@@ -99,7 +99,7 @@ The application relies on a strict prompt structure found in `services/gemini.ts
 ---
 
 ## 7. Conclusion
-Kilma demonstrates the power of integrating Large Language Models directly into frontend applications. By bypassing traditional rigid APIs and allowing AI to interpret raw data, Kilma provides a more human-centric, context-aware, and visually engaging weather experience.
+Klima demonstrates the power of integrating Large Language Models directly into frontend applications. By bypassing traditional rigid APIs and allowing AI to interpret raw data, Klima provides a more human-centric, context-aware, and visually engaging weather experience.
 
 > **[INSERT SCREENSHOT HERE: Mobile View / Responsive Design]**  
 > *Figure 5: Mobile responsiveness of the application.*

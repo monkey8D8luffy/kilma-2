@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
@@ -191,7 +190,7 @@ const App: React.FC = () => {
               </div>
               <div className="text-left">
                 <span className={`block text-2xl md:text-3xl font-bold tracking-tighter bg-clip-text text-transparent ${isHome ? 'bg-gradient-to-r from-white via-gray-200 to-gray-400' : (isLightBg ? 'bg-gradient-to-r from-blue-700 to-blue-900' : 'bg-gradient-to-r from-blue-200 to-white')}`}>
-                  Kilma
+                  klima
                 </span>
               </div>
             </div>
